@@ -18,6 +18,12 @@ export default function TabLayout() {
       <Stack.Screen name="image" options={{ title: "Resim" }} />
       <Stack.Screen name="scrollview" options={{ title: "Scrollview" }} />
       <Stack.Screen name="textinput" options={{ title: "TextInput" }} />
+      <Stack.Screen name="flatlist" options={{ title: "FlatList" }} />
+      <Stack.Screen name="switch-activity" options={{ title: "Switch & Activity" }} />
+      <Stack.Screen name="modal" options={{ title: "Modal" }} />
+      <Stack.Screen name="platform" options={{ title: "Platform" }} />
+      <Stack.Screen name="navigation" options={{ title: "Navigasyon" }} />
+      <Stack.Screen name="detay/[id]" options={{ title: "Detay" }} />
     </Stack>
   );
 }

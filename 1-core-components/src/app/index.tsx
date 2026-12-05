@@ -6,6 +6,11 @@ const ORNEKLER = [
   { href: "image", baslik: "2. Image", aciklama: "Yerel ve internetten görsel" },
   { href: "scrollview", baslik: "3. ScrollView", aciklama: "Kayrılabilir içerik" },
   { href: "textinput", baslik: "4. Text Input", aciklama: "Input girdi alanları" },
+  { href: "flatlist", baslik: "5. FlatList", aciklama: "Liste alanı" },
+  { href: "switch-activity", baslik: "6. Switch & Activity", aciklama: "" },
+  { href: "modal", baslik: "7. Modal", aciklama: "" },
+  { href: "platform", baslik: "8. Platform", aciklama: "" },
+  { href: "navigation", baslik: "9. Navigasyon", aciklama: "" },
 ];
 
 const Home = () => {
