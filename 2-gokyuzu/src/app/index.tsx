@@ -3,25 +3,32 @@ import DailyForecast from "@/components/daily-forecast";
 import HourlyForecast from "@/components/hourly-forecast";
 import WeatherBackground from "@/components/weather-background";
 import WeatherDetails from "@/components/weather-details";
+import { DEFAULT_CITY } from "@/data/cities";
 import { useWeather } from "@/hooks/use-weather";
 import { getWeatherInfo } from "@/lib/weather-codes";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const router = useRouter();
-  const { weather, loading, error, refreshing, refresh } = useWeather(39.92, 32.85);
 
   // Şehir seçme ekranı buraya parametre olarak şehir gönderir.
   // Parametre yoksa varsayılan şehir (İstanbul) gösterilir.
+  const params = useLocalSearchParams<{ name?: string; latitude?: string; longitude?: string }>();
   const city = {
-    name: "Ankara",
-    latitude: 39.92,
-    longitude: 32.85,
+    name: params.name ?? DEFAULT_CITY.name,
+    latitude: params.latitude ? Number(params.latitude) : DEFAULT_CITY.latitude,
+    longitude: params.longitude ? Number(params.longitude) : DEFAULT_CITY.longitude,
   };
+
+  // api isteğini at
+  const { weather, loading, error, refreshing, refresh } = useWeather(
+    city.latitude,
+    city.longitude,
+  );
 
   // Arka plan teması: veri gelene kadar saate göre açık gündüz/gece
   const hour = new Date().getHours();
@@ -101,15 +108,18 @@ export default function Index() {
               </Animated.View>
 
               <Animated.View entering={FadeInDown.delay(100).duration(500)}>
-                <HourlyForecast />
+                <HourlyForecast hours={weather.hourly} />
               </Animated.View>
 
               <Animated.View entering={FadeInDown.delay(200).duration(500)}>
-                <DailyForecast />
+                <DailyForecast
+                  days={weather.daily}
+                  currentTemperature={weather.current.temperature}
+                />
               </Animated.View>
 
               <Animated.View entering={FadeInDown.delay(300).duration(500)}>
-                <WeatherDetails />
+                <WeatherDetails weather={weather} />
               </Animated.View>
 
               <Text className="mt-4 text-center font-outfit text-xs text-white/50">
