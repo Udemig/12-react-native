@@ -1,15 +1,26 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import { View, Text, Pressable, TextInput, ScrollView, ActivityIndicator } from "react-native";
+import {
+  View,
+  Text,
+  Pressable,
+  TextInput,
+  ScrollView,
+  ActivityIndicator,
+  FlatList,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GENRES } from "./../lib/constants";
 import { useSongs } from "../hooks/use-songs";
 import { useDebounce } from "../hooks/use-debounce";
 import { FeaturedCarousel } from "../components/featured-carousel";
+import Backdrop from "../components/backdrop";
+import SongRow from "./../components/song-row";
 
 const HomePage = () => {
-  const [text, setText] = useState("");
   const [genre, setGenre] = useState(GENRES[0]);
+  const [active, setActive] = useState(0);
+  const [text, setText] = useState("");
   const term = useDebounce(text.trim() || genre.term);
 
   // yazı varsa onu, yoksa seçili sanatçıyı ara
@@ -19,8 +30,9 @@ const HomePage = () => {
   const featured = songs?.slice(0, 6);
   const rest = songs?.slice(6);
 
-  return (
-    <SafeAreaView>
+  // Öne Çıkan Kısmı
+  const header = (
+    <View>
       {/* Üst Kısım */}
       <View className="mx-5 mb-5 mt-3 flex-row items-center justify-between">
         <View>
@@ -67,6 +79,7 @@ const HomePage = () => {
           {GENRES.map((g) => {
             return (
               <Pressable
+                key={g.term}
                 className="chip"
                 onPress={() => {
                   setText("");
@@ -99,9 +112,45 @@ const HomePage = () => {
       ) : (
         <>
           <Text className="section">Öne Çıkanlar</Text>
-          <FeaturedCarousel songs={songs} onActive={() => {}} />
+          <FeaturedCarousel songs={songs} onActive={setActive} />
+          {/* pagination */}
+          <View className="mt-4 flex-row justify-center">
+            {featured.map((i, key) => (
+              <View
+                key={key}
+                className={
+                  key === active
+                    ? "mx-1 h-1.5 w-6 rounded-full bg-white"
+                    : "mx-1 h-1.5 w-1.5 rounded-full bg-white/30"
+                }
+              />
+            ))}
+          </View>
+          {rest.length > 0 && <Text className="section">Tüm Şarkılar</Text>}
         </>
       )}
+    </View>
+  );
+
+  return (
+    <SafeAreaView>
+      {/* Öne Çıkana Göre Değişen Arkaplan */}
+      <Backdrop url={featured?.[active]?.artworkUrl100} />
+
+      {/* Tüm Şarkılar Listesi */}
+      <FlatList
+        data={loading || error ? [] : rest}
+        keyExtractor={(song) => song.trackId}
+        ListHeaderComponent={header}
+        contentContainerClassName="pb-40"
+        showsHorizontalScrollIndicator={false}
+        keyboardDismissMode="on-drag"
+        renderItem={({ item, index }) => (
+          <View className="px-5">
+            <SongRow song={item} rank={6 + index + 1} index={index} />
+          </View>
+        )}
+      />
     </SafeAreaView>
   );
 };

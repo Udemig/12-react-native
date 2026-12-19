@@ -12,6 +12,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { PlayerProvider } from "../lib/player";
 
 // Yazı tipleri yüklenene kadar açılış ekranı açık kalsın
 SplashScreen.preventAutoHideAsync();
@@ -31,7 +32,7 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <>
+    <PlayerProvider>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -50,6 +51,6 @@ export default function RootLayout() {
           }}
         />
       </Stack>
-    </>
+    </PlayerProvider>
   );
 }

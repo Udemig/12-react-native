@@ -7,7 +7,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 
 function FeaturedCard({ song, index }) {
-  console.log(song);
   return (
     <Pressable
       className="mx-12 flex-1 overflow-hidden rounded-[32px] border border-white/15 bg-panel"
@@ -58,6 +57,7 @@ export function FeaturedCarousel({ songs, onActive }) {
         parallaxScrollingScale: 0.88,
         parallaxScrollingOffset: 56,
       }}
+      onSnapToItem={onActive}
     />
   );
 }
