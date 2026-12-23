@@ -9,13 +9,13 @@ import Vinyl from "../../components/vinyl";
 import { LinearGradient } from "expo-linear-gradient";
 import { usePlayer } from "../../lib/player";
 import clock from "../../lib/clock";
+import { useFavorites } from "../../lib/favorites";
 
 const DetailPage = () => {
   const { id } = useLocalSearchParams();
-
   const { song, loading } = useDetails(id);
-
   const { current, playing, progress, seconds, duration, toggle } = usePlayer();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   if (loading || !song)
     return (
@@ -33,13 +33,17 @@ const DetailPage = () => {
       <Backdrop url={song?.artworkUrl100} />
 
       {/* Üst Kısım */}
-      <View className="mx-5 flex-row items-center justify-between">
+      <View className="mx-5 flex-row items-center justify-between mt-5">
         <Pressable className="btn-round active:scale-90" onPress={() => router.back()}>
           <Ionicons name="chevron-down" size={24} color="white" />
         </Pressable>
         <Text className="caption">Şimdi Çalıyor</Text>
         <View className="btn-round">
-          <LikeButton size={24} active={false} onPress={() => {}} />
+          <LikeButton
+            size={24}
+            active={isFavorite(song.trackId)}
+            onPress={() => toggleFavorite(song)}
+          />
         </View>
       </View>
 

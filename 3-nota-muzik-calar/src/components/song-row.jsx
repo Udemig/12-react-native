@@ -4,8 +4,15 @@ import { router } from "expo-router";
 import { Cover } from "./cover";
 import LikeButton from "./like-button";
 import { Ionicons } from "@expo/vector-icons";
+import { usePlayer } from "../lib/player";
+import { useFavorites } from "../lib/favorites";
 
 const SongRow = ({ song, rank, index }) => {
+  const { current, playing, toggle } = usePlayer();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const isCurrent = current?.trackId === song.trackId;
+  const isPlaying = isCurrent && playing;
+
   return (
     <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 50).springify()}>
       <Pressable
@@ -30,9 +37,18 @@ const SongRow = ({ song, rank, index }) => {
             {song.trackName}
           </Text>
         </View>
-        <LikeButton size={24} active={false} onPress={() => {}} />
-        <Pressable className="btn-round ml-3 active:scale-90">
-          <Ionicons name="play" size={20} color="white" style={{ marginLeft: 0 }} />
+        <LikeButton
+          size={24}
+          active={isFavorite(song.trackId)}
+          onPress={() => toggleFavorite(song)}
+        />
+        <Pressable className="btn-round ml-3 active:scale-90" onPress={() => toggle(song)}>
+          <Ionicons
+            name={isPlaying ? "pause" : "play"}
+            size={20}
+            color="white"
+            style={{ marginLeft: 0 }}
+          />
         </Pressable>
       </Pressable>
     </Animated.View>

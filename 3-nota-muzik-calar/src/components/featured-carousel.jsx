@@ -5,8 +5,12 @@ import Carousel from "react-native-reanimated-carousel";
 import { Cover } from "./cover";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { usePlayer } from "../lib/player";
 
 function FeaturedCard({ song, index }) {
+  const { current, playing, toggle } = usePlayer();
+  const isPlaying = current?.trackId === song.trackId && playing;
+
   return (
     <Pressable
       className="mx-12 flex-1 overflow-hidden rounded-[32px] border border-white/15 bg-panel"
@@ -33,8 +37,11 @@ function FeaturedCard({ song, index }) {
           </Text>
           <Text className="card-artist">{song.artisName}</Text>
         </View>
-        <Pressable className="h-14 w-14 items-center justify-center rounded-full bg-white active:scale-90">
-          <Ionicons name="play" size={26} color="#0E0818" />
+        <Pressable
+          className="h-14 w-14 items-center justify-center rounded-full bg-white active:scale-90"
+          onPress={() => toggle(song)}
+        >
+          <Ionicons name={isPlaying ? "pause" : "play"} size={26} color="#0E0818" />
         </Pressable>
       </View>
     </Pressable>

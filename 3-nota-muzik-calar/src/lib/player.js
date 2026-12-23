@@ -1,5 +1,6 @@
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { createContext, useContext, useMemo, useState } from "react";
+import * as Haptics from "expo-haptics";
 
 // Tek bir ses oynatıcı, tüm uygulamada ortak: liste, detay ve mini oynatıcı aynısını kullanır.
 const PlayerContext = createContext(null);
@@ -21,7 +22,8 @@ export const PlayerProvider = ({ children }) => {
       duration,
       pause: () => player.pause(),
       toggle: (song) => {
-        console.log(song);
+        // çok hafif bir basma geri bildirim titreşimi verir
+        Haptics.selectionAsync();
         // aynı şarkıysa durdur
         if (current?.trackId === song.trackId) {
           // aynı şarkı: durdur / devam et
@@ -35,7 +37,7 @@ export const PlayerProvider = ({ children }) => {
         player.replace({
           uri: song.previewUrl,
         });
-        player.play;
+        player.play();
       },
     };
   }, [current, status, player]);

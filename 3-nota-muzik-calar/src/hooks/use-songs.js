@@ -8,6 +8,8 @@ export function useSongs(term) {
 
   // bileşen ekrana geline api isteği at
   useEffect(() => {
+    setLoading(true);
+
     const params = new URLSearchParams({
       term,
       entity: "song",

@@ -16,6 +16,8 @@ import { useDebounce } from "../hooks/use-debounce";
 import { FeaturedCarousel } from "../components/featured-carousel";
 import Backdrop from "../components/backdrop";
 import SongRow from "./../components/song-row";
+import { useFavorites } from "../lib/favorites";
+import { router } from "expo-router";
 
 const HomePage = () => {
   const [genre, setGenre] = useState(GENRES[0]);
@@ -25,6 +27,7 @@ const HomePage = () => {
 
   // yazı varsa onu, yoksa seçili sanatçıyı ara
   const { loading, error, songs } = useSongs(term);
+  const { favorites } = useFavorites();
 
   // öne çıkarılan şarlıları ayır
   const featured = songs?.slice(0, 6);
@@ -39,11 +42,13 @@ const HomePage = () => {
           <Text className="caption">Keşfet</Text>
           <Text className="title">Nota</Text>
         </View>
-        <Pressable className="btn-round active:scale-90">
+        <Pressable className="btn-round active:scale-90" onPress={() => router.push("/favorites")}>
           <Ionicons name="library" size={20} color="white" />
-          {1 && (
+          {favorites.length > 0 && (
             <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-hot px-1">
-              <Text className="font-outfit-semibold text-[11px] text-white">5</Text>
+              <Text className="font-outfit-semibold text-[11px] text-white">
+                {favorites.length}
+              </Text>
             </View>
           )}
         </Pressable>
@@ -77,10 +82,12 @@ const HomePage = () => {
           contentContainerClassName="px-5"
         >
           {GENRES.map((g) => {
+            const on = !text && g.label === genre.label;
+
             return (
               <Pressable
                 key={g.term}
-                className="chip"
+                className={on ? "chip-active" : "chip"}
                 onPress={() => {
                   setText("");
                   setGenre(g);
@@ -112,7 +119,7 @@ const HomePage = () => {
       ) : (
         <>
           <Text className="section">Öne Çıkanlar</Text>
-          <FeaturedCarousel songs={songs} onActive={setActive} />
+          <FeaturedCarousel songs={featured} onActive={setActive} />
           {/* pagination */}
           <View className="mt-4 flex-row justify-center">
             {featured.map((i, key) => (

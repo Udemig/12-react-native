@@ -10,9 +10,9 @@ import {
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { PlayerProvider } from "../lib/player";
+import MiniPlayer from "../components/mini-player.jsx";
+import { FavoritesProvider } from "../lib/favorites.js";
 
 // Yazı tipleri yüklenene kadar açılış ekranı açık kalsın
 SplashScreen.preventAutoHideAsync();
@@ -32,25 +32,28 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <PlayerProvider>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "#0E0818" },
-          animation: "slide_from_right",
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="favorites" />
-        <Stack.Screen
-          name="song/[id]"
-          options={{
-            presentation: "modal",
-            animation: "slide_from_bottom",
+    <FavoritesProvider>
+      <PlayerProvider>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "#0E0818" },
+            animation: "slide_from_right",
           }}
-        />
-      </Stack>
-    </PlayerProvider>
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="favorites" />
+          <Stack.Screen
+            name="song/[id]"
+            options={{
+              presentation: "modal",
+              animation: "slide_from_bottom",
+            }}
+          />
+        </Stack>
+        <MiniPlayer />
+      </PlayerProvider>
+    </FavoritesProvider>
   );
 }
