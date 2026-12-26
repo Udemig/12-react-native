@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Uzun sınıf listelerini burada @apply ile adlandırıp tek kelimeyle kullanıyoruz.
+  Bileşende: className="card"  ->  aşağıdaki tüm sınıflar uygulanır.
+  Bu dosyayı olduğu gibi kopyalayın.
+*/
+@layer components {
+  /* ---------- Genel ---------- */
+  .screen {
+    @apply flex-1 bg-ink;
+  }
+  /* Bilgisayarda telefon genişliğinde ortalanmış çerçeve (web: sadece web'de) */
+  .frame {
+    @apply w-full max-w-[460px] flex-1 bg-ink web:overflow-hidden web:border-x web:border-white/10;
+  }
+  .title {
+    @apply font-sg-bold text-[34px] leading-[40px] tracking-tight text-white;
+  }
+  .heading {
+    @apply font-sg-semibold text-xl text-white;
+  }
+  .body {
+    @apply font-sg text-[15px] leading-6 text-white/60;
+  }
+  .caption {
+    @apply font-sg-medium text-[11px] tracking-[2px] text-white/40;
+  }
+  .accent {
+    @apply font-sg-semibold text-[13px] tracking-[0.5px] text-volt;
+  }
+  .section {
+    @apply bg-ink px-5 pb-3 pt-6 font-sg-bold text-2xl text-white;
+  }
+
+  /* ---------- Düğmeler ---------- */
+  .btn-icon {
+    @apply h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60;
+  }
+  .btn-primary {
+    @apply h-14 flex-row items-center justify-center rounded-full bg-volt px-7;
+  }
+  .btn-primary-text {
+    @apply ml-2 font-sg-bold text-base text-ink;
+  }
+  .btn-disabled {
+    @apply bg-white/10;
+  }
+
+  /* ---------- Kategori çipleri ---------- */
+  .chip {
+    @apply mr-2 rounded-full border border-white/10 bg-panel px-4 py-2.5;
+  }
+  .chip-active {
+    @apply mr-2 rounded-full border border-volt bg-volt px-4 py-2.5;
+  }
+  .chip-text {
+    @apply font-sg-medium text-sm text-white/70;
+  }
+  .chip-text-active {
+    @apply font-sg-semibold text-sm text-ink;
+  }
+
+  /* ---------- Öne çıkan kart ---------- */
+  .featured {
+    @apply mr-4 h-[420px] overflow-hidden rounded-[32px] bg-panel;
+  }
+  .featured-body {
+    @apply absolute bottom-0 left-0 right-0 p-6;
+  }
+  .featured-title {
+    @apply mt-2 font-sg-bold text-[32px] leading-9 text-white;
+  }
+  .date-badge {
+    @apply absolute left-5 top-5 h-16 w-14 items-center justify-center rounded-2xl bg-white;
+  }
+  .date-day {
+    @apply font-sg-bold text-2xl leading-7 text-ink;
+  }
+  .date-month {
+    @apply font-sg-semibold text-[10px] tracking-[1px] text-ink/60;
+  }
+
+  /* ---------- Etkinlik satırı ---------- */
+  .row {
+    @apply mx-5 mb-3 flex-row items-center rounded-3xl border border-white/5 bg-panel p-3;
+  }
+  .row-image {
+    @apply h-20 w-20 rounded-2xl bg-white/5;
+  }
+  .row-title {
+    @apply mt-1 font-sg-semibold text-[17px] text-white;
+  }
+  .row-venue {
+    @apply mt-0.5 font-sg text-[13px] text-white/50;
+  }
+  .price {
+    @apply font-sg-bold text-base text-white;
+  }
+
+  /* ---------- Detay ---------- */
+  .hero {
+    @apply h-[480px] w-full bg-panel;
+  }
+  .info-card {
+    @apply mx-5 mt-6 rounded-3xl border border-white/5 bg-panel px-4;
+  }
+  .info-row {
+    @apply flex-row items-center py-4;
+  }
+  .info-icon {
+    @apply mr-4 h-11 w-11 items-center justify-center rounded-2xl bg-white/5;
+  }
+  .zone-row {
+    @apply flex-row items-center border-b border-white/5 py-3.5;
+  }
+  .bottom-bar {
+    @apply absolute bottom-0 left-0 right-0 flex-row items-center justify-between border-t border-white/5 bg-ink px-5 pt-4;
+  }
+
+  /* ---------- Koltuk planı ---------- */
+  .stage {
+    @apply mx-10 h-1.5 rounded-full bg-volt;
+  }
+  .stage-light {
+    @apply absolute left-10 right-10 top-1.5 h-28;
+  }
+  .seat-row {
+    @apply mb-2 flex-row items-center;
+  }
+  .row-letter {
+    @apply w-5 text-center font-sg-medium text-[11px] text-white/30;
+  }
+  .seat {
+    @apply mx-[2px] aspect-square flex-1 items-center justify-center rounded-t-[10px] rounded-b-[4px];
+  }
+  .seat-sold {
+    @apply bg-white/5;
+  }
+  .seat-on {
+    @apply bg-volt;
+  }
+  .legend {
+    @apply mr-4 flex-row items-center;
+  }
+  .legend-dot {
+    @apply mr-1.5 h-3 w-3 rounded-[4px];
+  }
+  .legend-text {
+    @apply font-sg text-xs text-white/50;
+  }
+  .sheet {
+    @apply absolute bottom-0 left-0 right-0 rounded-t-[32px] border-t border-white/10 bg-panel px-5 pt-5;
+  }
+  .seat-chip {
+    @apply mb-2 mr-2 flex-row items-center rounded-full bg-white/5 px-3 py-1.5;
+  }
+  .seat-chip-text {
+    @apply font-sg-semibold text-[13px] text-white;
+  }
+
+  /* ---------- Bilet ---------- */
+  .ticket {
+    @apply mx-5 overflow-hidden rounded-[32px] bg-panel;
+  }
+  .ticket-image {
+    @apply h-48 w-full;
+  }
+  .ticket-grid {
+    @apply flex-row flex-wrap px-6 pt-5;
+  }
+  .ticket-cell {
+    @apply mb-4 w-1/2;
+  }
+  .ticket-value {
+    @apply mt-1 font-sg-semibold text-base text-white;
+  }
+  .perforation {
+    @apply flex-row items-center;
+  }
+  .notch {
+    @apply h-8 w-8 rounded-full bg-ink;
+  }
+  .dashes {
+    @apply mx-2 flex-1 border-t-2 border-dashed border-white/10;
+  }
+  .qr-box {
+    @apply items-center self-center rounded-3xl bg-white p-5;
+  }
+  .code {
+    @apply mt-3 font-sg-bold text-sm tracking-[4px] text-ink;
+  }
+  .success {
+    @apply mx-5 mb-4 flex-row items-center rounded-2xl bg-volt/10 px-4 py-3;
+  }
+
+  /* ---------- Biletlerim listesi ---------- */
+  .stub {
+    @apply mx-5 mb-4 h-36 flex-row overflow-hidden rounded-3xl bg-panel;
+  }
+  .stub-image {
+    @apply h-full w-24;
+  }
+  .stub-side {
+    @apply w-20 items-center justify-center border-l-2 border-dashed border-white/10;
+  }
+  .stub-notch {
+    @apply absolute -left-[9px] h-4 w-4 rounded-full bg-ink;
+  }
+
+  /* ---------- Boş durum ---------- */
+  .empty {
+    @apply flex-1 items-center justify-center px-10;
+  }
+  .empty-icon {
+    @apply mb-6 h-24 w-24 items-center justify-center rounded-full bg-volt/10;
+  }
+}
