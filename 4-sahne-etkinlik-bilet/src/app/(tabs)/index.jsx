@@ -1,13 +1,15 @@
+import { selectFeatured, selectSections } from "@/redux/events-slice";
 import { FlatList, SectionList, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
-import { EVENTS } from "../../lib/data";
 import CategoryChips from "./../../components/category-chips";
+import EventRow from "./../../components/event-row";
 import FeaturedCard from "./../../components/featured-card";
 
 export default function DiscoverScreen() {
   // store'da tutulan veriye abone olmaya yarar
-  const { list, category } = useSelector((store) => store.events);
+  const featured = useSelector(selectFeatured);
+  const sections = useSelector(selectSections);
 
   // kartlar ekrandan 60px dar
   const cardWidth = useWindowDimensions().width - 60;
@@ -23,7 +25,7 @@ export default function DiscoverScreen() {
       {/* Öne çıkanlar */}
       <FlatList
         horizontal
-        data={EVENTS.filter((e) => e.featured)}
+        data={featured}
         keyExtractor={(e) => e.id}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => <FeaturedCard event={item} width={cardWidth} />}
@@ -46,18 +48,14 @@ export default function DiscoverScreen() {
       {/* SectionList: başlıklı gruplar halinde liste (aylara göre) */}
       <SectionList
         // her bölüm { title, data } biçiminde: title ay adı, data o ayın etkinlikleri
-        sections={[
-          { title: "Ocak", data: ["Etkinlik 1", "Etkinlik 2"] },
-          { title: "Şubat", data: ["Etkinlik 3", "Etkinlik 4"] },
-          { title: "Mart", data: ["Etkinlik 5", "Etkinlik 6"] },
-        ]}
-        keyExtractor={(e) => e}
+        sections={sections}
+        keyExtractor={(e) => e.id}
         // listenin üstünde duran bileşen
         ListHeaderComponent={header}
         // her ayın başlığını renderla
         renderSectionHeader={({ section }) => <Text className="section">{section.title}</Text>}
         // her ayın içindeki her etkinliği renderla
-        renderItem={({ item, index }) => <Text className="chip chip-text">{item}</Text>}
+        renderItem={({ item, index }) => <EventRow event={item} index={index} />}
         // kaydırırken ay başlığı üstte yapışık kalır
         stickySectionHeadersEnabled
         showsVerticalScrollIndicator={false}
