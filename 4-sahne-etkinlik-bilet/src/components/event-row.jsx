@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { tl } from "./../lib/data";
@@ -6,7 +7,10 @@ import { Img } from "./styled";
 const EventRow = ({ event, index }) => {
   return (
     <Animated.View entering={FadeInDown.delay(index * 60)}>
-      <Pressable className="row active:opacity-80">
+      <Pressable
+        className="row active:opacity-80"
+        onPress={() => router.push(`/event/${event.id}`)}
+      >
         <Img source={event.image} className="row-image" contentFit="cover" transition={300} />
 
         <View className="ml-4 flex-1">

@@ -184,7 +184,7 @@
     @apply h-8 w-8 rounded-full bg-ink;
   }
   .dashes {
-    @apply mx-2 flex-1 border-t-2 border-dashed border-white/10;
+    @apply mx-2 flex-1  border-t-2 border-dashed  border-zinc-600;
   }
   .qr-box {
     @apply items-center self-center rounded-3xl bg-white p-5;
@@ -204,7 +204,7 @@
     @apply h-full w-24;
   }
   .stub-side {
-    @apply w-20 items-center justify-center border-l-2 border-dashed border-white/10;
+    @apply w-20 items-center justify-center border-l-2 border-dashed border-zinc-700;
   }
   .stub-notch {
     @apply absolute -left-[9px] h-4 w-4 rounded-full bg-ink;

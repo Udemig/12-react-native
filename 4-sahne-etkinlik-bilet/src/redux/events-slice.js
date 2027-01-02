@@ -1,5 +1,6 @@
 import { EVENTS } from "@/lib/data";
 import { createSelector, createSlice } from "@reduxjs/toolkit";
+import { purchase } from "./tickets-slice";
 
 // eventlerin veri yönetimi
 const eventsSlice = createSlice({
@@ -10,6 +11,13 @@ const eventsSlice = createSlice({
     setCategory: (state, action) => {
       state.category = action.payload;
     },
+  },
+  // diğer slice'ta yazılan satın alma eylemi çalışınca koltukları doldur
+  extraReducers: (builder) => {
+    builder.addCase(purchase, (state, action) => {
+      const event = state.list.find((e) => e.id === action.payload.eventId);
+      event.sold.push(...action.payload.seats);
+    });
   },
 });
 

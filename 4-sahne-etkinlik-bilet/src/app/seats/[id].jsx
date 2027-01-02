@@ -1,28 +1,66 @@
 import { Gradient } from "@/components/styled.js";
 import { startBooking } from "@/redux/booking-slice.js";
 import { Ionicons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useDispatch, useSelector } from "react-redux";
 import SeatMap from "../../components/seat-map";
+import { confirmPayment } from "../../lib/device";
 import { MAX_SEATS, tl, ZONES } from "./../../lib/data";
+import { selectTotal } from "./../../redux/booking-slice";
 import { selectEvent } from "./../../redux/events-slice";
+import { purchase } from "./../../redux/tickets-slice";
 
 const SeatsPage = () => {
   const { id } = useLocalSearchParams();
   const event = useSelector(selectEvent(id));
   const seats = useSelector((store) => store.booking.seats);
+  const total = useSelector(selectTotal);
   const { bottom } = useSafeAreaInsets();
   const dispatch = useDispatch();
   const isEmpty = seats.length === 0;
+  // useRef: değeri anında değişir ve ekranı yeniden renderlamaz, useState burada geç kalırdı
+  const paying = useRef(false); // ödeme sürecindeki ikinci dokunuşu engeller
 
   // ekran açılınca bu etkinlik için sepeti başlat
   useEffect(() => {
     dispatch(startBooking(id));
   }, [id]);
+
+  // ödeme yap
+  const pay = async () => {
+    // devam edeb ödeme varsa fonksiyonu çalıştırma
+    if (paying.current) return;
+
+    // ödeme sürecini başlat
+    paying.current = true;
+
+    // Parmak izi / Face ID penceresi kapanana kadar bekler
+    const ok = await confirmPayment(`${tl(total)} ödemeyi onayla`);
+
+    // kimlik doğrulanamzsa fonksiyonu durdur
+    if (!ok) {
+      paying.current = false; // vazgeçsrse yeniden deneyebilsin
+      return;
+    }
+
+    // satın alma aksiyonunu hazırla
+    const action = purchase({ eventId: id, seats, total });
+
+    // aksiyonu reducer'a gönder
+    dispatch(action);
+
+    // başarılı titreşim ver
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+    // bilet sayfasına gönder
+    // replace: bilet ekranı bu ekranın yerine geçsin, geri tuşu buraya döndürmesin
+    router.replace(`/ticket/${action.payload.code}?fresh=1`);
+  };
 
   if (!event) return <Redirect href="/" />;
 
@@ -95,11 +133,12 @@ const SeatsPage = () => {
         <Pressable
           className={`btn-primary mt-4 active:opacity-80 ${isEmpty ? "btn-disabled" : ""}`}
           disabled={isEmpty}
+          onPress={pay}
         >
           <Ionicons name="finger-print" size={20} color={isEmpty ? "#fffff66" : "#09090b"} />
           <Text className={`btn-primary-text ${isEmpty ? "text-white/40" : ""}`}>
             {/* TODO: FİYAT DİNAMİK OLACAK */}
-            {isEmpty ? "Koltuk Seç" : `${tl(12839)} Öde`}
+            {isEmpty ? "Koltuk Seç" : `${tl(total)} Öde`}
           </Text>
         </Pressable>
       </View>

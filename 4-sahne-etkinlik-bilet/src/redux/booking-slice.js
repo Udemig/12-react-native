@@ -1,10 +1,14 @@
-import { MAX_SEATS } from "@/lib/data";
-import { createSlice } from "@reduxjs/toolkit";
+import { MAX_SEATS, zoneOf } from "@/lib/data";
+import { createSelector, createSlice } from "@reduxjs/toolkit";
+import { purchase } from "./tickets-slice";
+
+// başlangıç statei
+const initialState = { eventId: null, seats: [] };
 
 // koltuk seçim ekranındaki veri yönetimi
 const bookingSlice = createSlice({
   name: "booking", // slice'ın adı
-  initialState: { eventId: null, seats: [] }, // başlangıç değerleri
+  initialState, // başlangıç değerleri
   reducers: {
     startBooking: (state, action) => {
       // başka bir etkinliğe geçildiyse seçimi sıfırla
@@ -22,7 +26,30 @@ const bookingSlice = createSlice({
       else if (state.seats.length < MAX_SEATS) state.seats.push(action.payload);
     },
   },
+
+  // satın alma anında sepeti boşaltır
+  extraReducers: (builder) => {
+    // ticketSlice'da yazdığımız satın alma aksiyonu çalışınca state'i temizle
+    builder.addCase(purchase, () => initialState);
+  },
 });
 
 export const { startBooking, toggleSeat } = bookingSlice.actions;
 export default bookingSlice.reducer;
+
+// seçili koltukların toplam fiyatı
+export const selectTotal = createSelector(
+  // ilk olarak abone olunacak verileri belirle
+  [(store) => store.booking, (store) => store.events.list],
+  // sonra hesaplamayı yapıyoruz
+  (booking, list) => {
+    // bileti satın alınan eventi bul
+    const event = list.find((e) => e.id == booking.eventId);
+
+    // bulamazsan 0 dön
+    if (!event) return 0;
+
+    // her koltuğun bölge fiyatını toplar
+    return booking.seats.reduce((sum, seat) => sum + event.price[zoneOf(seat).key], 0);
+  },
+);

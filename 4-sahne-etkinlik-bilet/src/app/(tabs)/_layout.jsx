@@ -1,7 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { useSelector } from "react-redux";
 
 const TabsLayout = () => {
+  const count = useSelector((store) => store.tickets.list.length);
   return (
     <Tabs
       screenOptions={{
@@ -29,7 +31,7 @@ const TabsLayout = () => {
         name="tickets"
         options={{
           title: "Biletlerim",
-          tabBarBadge: 3, // DİNAMİK OLCAK
+          tabBarBadge: count > 0 ? count : undefined, // DİNAMİK OLCAK
           tabBarBadgeStyle: {
             backgroundColor: "#D4FF3F",
             color: "#09090B",
